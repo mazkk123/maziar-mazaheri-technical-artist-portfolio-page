@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Maziar Mazaheri</title>
+<meta name="claude:search" content="Portfolio page of Maziar Mazaheri, technical artist for games. Visitors pick a role to see matching skills, work and CV, plus bio, game titles and ArtStation. The owner edits everything in the page. Coral-red poster look with a live 3D shaded sphere. Also a resume site or personal website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style id="css">
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1516);--ink:light-dark(#191314,#f7efed);--dim:light-dark(#5d5152,#c0b2b0);--line:light-dark(#d9cfcd,#463b3c);--red:#ff5c40;--dark:#191314;--ice:#c4f1fb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-weight:800;font-stretch:120%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+a{color:inherit;text-underline-offset:4px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px,calc(50vw - 620px))}
+.dark{background:var(--dark);color:#f7efed;--dim:#c0b2b0;--line:#463b3c}
+.pre{white-space:pre-line;max-width:66ch}
+.dim{color:var(--dim)}
+button,.btn{font:600 16px/1.2 Archivo,Arial,sans-serif;min-height:44px;padding:10px 18px;border-radius:4px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.main,button.main{background:var(--dark);border-color:var(--dark);color:#fff}
+.dark .btn.main{background:var(--red);border-color:var(--red);color:var(--dark)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:2px;box-shadow:0 0 0 2px var(--dark)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#top{background:var(--red);color:var(--dark);padding-top:0;padding-bottom:0}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;padding-top:14px}
+nav a{padding:10px 0;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+nav button{margin-left:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:24px 48px}
+.job{font-size:clamp(20px,2.4vw,27px);font-weight:700;line-height:1.2;margin:12px 0}
+.hero .pre{margin-bottom:22px}
+.facts{font-weight:600;margin-bottom:22px}
+.stage{position:relative}
+canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;position:relative}
+.stage::before{content:"";position:absolute;left:20%;right:20%;bottom:30px;height:8%;border-radius:50%;background:#c93a22}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14px;font-weight:600;padding-inline:9%;min-height:22px}
+.keys.one{grid-template-columns:1fr}
+.roles{background:var(--dark);color:#fff;padding-block:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.roles span{margin-right:8px}
+.roles button{border-color:#6a5b5c}.roles button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:var(--dark)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.focus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 40px}
+.focus li{border-top:1px solid var(--line);padding:14px 0;font-size:20px;font-weight:600;line-height:1.3}
+.soft{margin-top:22px}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 28px}
+.work img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:14px;border-radius:4px}
+.rec{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 32px;border-top:1px solid var(--line);padding:18px 0}
+#titles h3{font-size:clamp(22px,3vw,32px);font-weight:800;font-stretch:115%}
+#bio{background:var(--ice);color:var(--dark);--dim:#3c4a4d;--line:#8fbfca}
+#bio.pic{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,72px);align-items:center}
+#bio .face{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+dl{margin:28px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px}dt{font-weight:700}dd{margin:0}
+#contact{background:var(--red);color:var(--dark)}
+#contact .mail{font-size:clamp(18px,3vw,28px);font-weight:700;overflow-wrap:anywhere;margin-bottom:20px}
+footer{background:var(--red);color:var(--dark);padding-block:0 28px;font-size:14px}
+.todo{background:var(--bg);padding-block:22px;border-bottom:1px solid var(--line)}
+.todo p{margin-bottom:12px}
+#ed{width:min(760px,100vw);max-width:none;height:100%;max-height:none;margin:0 0 0 auto;border:0;padding:0;background:var(--bg);color:var(--ink)}
+#ed::backdrop{background:#191314b0}
+#ed header{position:sticky;top:0;z-index:2;background:var(--dark);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#ed header b{margin-right:auto;font-size:18px}
+#ed header .main{background:var(--red);border-color:var(--red);color:var(--dark)}
+#msg{padding:0 16px;font-weight:600}#msg:not(:empty){padding-block:12px}
+#form{padding:8px 16px 60px}
+details{border-top:1px solid var(--line)}summary{padding:14px 0;font-weight:700;font-size:18px;cursor:pointer}
+details details{margin-left:14px}details details summary{font-size:16px}
+.f{margin:0 0 16px}.f>label,.f>b{display:block;font-weight:600;margin-bottom:5px;font-size:15px}
+.f small{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+input:not([type=checkbox]),textarea,select{width:100%;font:16px/1.45 Archivo,Arial,sans-serif;padding:10px;border:1px solid var(--dim);border-radius:4px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-right:18px}.chk input{width:20px;height:20px}
+.f img{width:140px;margin-bottom:8px;border-radius:4px}
+@media(max-width:640px){.hero,.two,.rec,#bio.pic{grid-template-columns:minmax(0,1fr)}.stage{width:min(100%,330px);margin:auto}#bio .face{max-width:320px}.hero{padding-bottom:28px}nav{column-gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div id="page"></div>
+<dialog id="ed" aria-label="Edit page"></dialog>
+<script id="data" type="application/json">{
+"name":"Maziar Mazaheri","photo":"","bio":"I'm Maziar Mazaheri, a technical artist for games. I like the problems that sit between the art team and the engine: how a look gets built, how it stays fast, and how the next artist can use it without asking for help.\n\nI'm looking for technical art roles on AAA teams.",
+"location":"","availability":"","email":"","artstation":"","linkedin":"","reel":"","github":"","cv":"","software":[],"education":[],"languages":"",
+"roles":[
+{"id":"ta","name":"Technical Artist","job":"Technical Artist","pitch":"Between art and engineering: shaders, tools and workflows that get the look on screen and keep it in budget.","focus":["Shaders and materials","Artist tools and scripting","Performance and profiling","Asset pipelines","Engine integration","Support and documentation for artists"],"view":"breakdown","cv":""},
+{"id":"shader","name":"Shaders and materials","job":"Technical Artist, Shaders and Materials","pitch":"Material systems artists can author with, and shading that holds up in every lighting setup.","focus":["Master materials and instances","HLSL and node-based shaders","Physically based shading","Shader cost and optimisation"],"view":"material","cv":""},
+{"id":"tools","name":"Tools and pipeline","job":"Technical Artist, Tools and Pipeline","pitch":"Tools that remove repeated steps between the modelling package and the game.","focus":["DCC and engine scripting","Asset import and validation","Procedural workflows","Documentation and artist support"],"view":"wireframe","cv":""},
+{"id":"env","name":"Environment","job":"Technical Artist, Environment","pitch":"Worlds built from modular, procedural and blended parts, tuned to run on target hardware.","focus":["Terrain and landscape materials","Procedural placement","Modular kits and trim sheets","LODs, streaming and memory"],"view":"normals","cv":""}],
+"projects":[],"titles":[],"jobs":[]}</script>
+<script id="app">{
+const $=(s,r=document)=>r.querySelector(s),D=JSON.parse($('#data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>{u=String(u||'').trim();if(!u)return'';if(/^\/_blob\/[\w.-]+$/.test(u))return u;if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u='https://'+u;return /^https?:\/\//i.test(u)?u.replace(/^http:/i,'https:'):''};
+const pic=u=>/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(u||'')?u:'';
+const link=(u,t,c='btn')=>url(u)?`<a class="${c}" href="${esc(url(u))}" target="_blank" rel="noopener">${esc(t)}</a>`:'';
+const slug=r=>'role-'+(r.name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||r.id);
+let cur=0,art=null,assets=null,draft=null;
+const editing=()=>art&&assets;
+const fromHash=()=>{const i=D.roles.findIndex(r=>'#'+slug(r)===location.hash);if(i>=0)cur=i;return i>=0};
+const sec=(id,h,body,c='')=>body?`<section class="band ${c}" id="${id}"><h2>${h}</h2>${body}</section>`:'';
+
+function render(){
+ const r=D.roles[cur]||{name:'',job:'',pitch:'',focus:[],view:'breakdown'},cv=r.cv||D.cv;
+ const show=x=>!(x.roles||[]).length||x.roles.includes(r.id),P=D.projects.filter(show);
+ const miss=[!D.photo&&'photo',!D.cv&&'CV',!D.artstation&&'ArtStation link',!D.email&&'email',!D.projects.length&&'work',!D.titles.length&&'game titles',!D.jobs.length&&'experience'].filter(Boolean);
+ const nav=[['work','Work',P.length],['titles','Titles',D.titles.length],['experience','Experience',D.jobs.length],['bio','Bio',1],['contact','Contact',D.email||D.artstation||D.linkedin]].filter(x=>x[2]);
+ const facts=[D.location,D.availability].filter(Boolean).map(esc).join(', ');
+ const rec=(a,b,c,d)=>`<li class="rec"><div><h3>${esc(a)}</h3><p>${esc(b)}</p></div><div><p class="dim">${esc(c)}</p><p class="pre">${esc(d)}</p></div></li>`;
+ const dl=[['Education',D.education.join('\n')],['Languages',D.languages]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd class="pre">${esc(x[1])}</dd>`).join('');
+ $('#page').innerHTML=`<div class="band" id="top"><nav aria-label="Sections">${nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('')}${editing()?'<button id="edit">Edit page</button>':''}</nav>
+<div class="hero"><div><h1>${esc(D.name)}</h1><p class="job">${esc(r.job)}</p><p class="pre">${esc(r.pitch)}</p>${facts?`<p class="facts">${facts}</p>`:''}<div class="row">${link(cv,'Open CV','btn main')}${link(D.artstation,'ArtStation')}${link(D.reel,'Watch reel')}</div></div>
+<div class="stage"><canvas id="gl" role="img" aria-label="A sphere shown as wireframe, surface normals and finished material"></canvas><div class="keys" id="keys"></div></div></div></div>
+<div class="band roles" role="group" aria-label="Choose a role"><span>Hiring for</span>${D.roles.map((x,i)=>`<button data-role="${i}" aria-pressed="${i===cur}">${esc(x.name)}</button>`).join('')}</div>
+${editing()&&miss.length?`<div class="band todo"><p><b>Still to add:</b> ${miss.join(', ')}. Empty sections stay hidden, and only people who can edit see this note. The bio and role text are drafts, so check they describe you.</p><button id="edit2">Add details</button></div>`:''}
+${sec('focus','What I do',(r.focus.length?`<ul class="focus">${r.focus.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'')+(D.software.length?`<p class="soft"><b>Software and languages:</b> ${D.software.map(esc).join(', ')}</p>`:''))}
+${sec('work','Selected work',P.length?`<div class="work">${P.map(p=>`<article>${pic(p.image)?`<img src="${pic(p.image)}" alt="${esc(p.name)}">`:''}<h3>${esc(p.name)}</h3><p class="pre dim">${esc(p.text)}</p>${link(p.link,'View project','')}</article>`).join('')}</div>`:'')}
+${sec('titles','Game titles',D.titles.length?`<ul>${D.titles.map(t=>rec(t.name,t.credit,[t.studio,t.platforms,t.year].filter(Boolean).join(', '),t.text)).join('')}</ul>`:'','dark')}
+${sec('experience','Experience',D.jobs.length?`<ul>${D.jobs.map(t=>rec(t.name,t.studio,t.dates,t.text)).join('')}</ul>`:'')}
+<section class="band ${pic(D.photo)?'pic':''}" id="bio">${pic(D.photo)?`<img class="face" src="${pic(D.photo)}" alt="Portrait of ${esc(D.name)}">`:''}<div><h2>Bio</h2><p class="pre">${esc(D.bio)}</p>${dl?`<dl>${dl}</dl>`:''}</div></section>
+${sec('contact','Get in touch',(D.email?`<p class="mail"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p>`:'')+(D.email||D.artstation||D.linkedin||D.github||cv?`<div class="row">${D.email?'<button id="copy">Copy email</button>':''}${link(cv,'Open CV','btn main')}${link(D.artstation,'ArtStation')}${link(D.linkedin,'LinkedIn')}${link(D.github,'GitHub')}</div>`:''))}
+<footer class="band" style="padding-top:${D.email?0:28}px">${esc(D.name)}, ${esc(r.job)}</footer>`;
+ for(const b of document.querySelectorAll('[data-role]'))b.onclick=()=>{cur=+b.dataset.role;history.replaceState(null,'','#'+slug(D.roles[cur]));render();$(`[data-role="${cur}"]`).focus({preventScroll:true})};
+ for(const i of ['#edit','#edit2'])if($(i))$(i).onclick=()=>openEd();
+ if($('#copy'))$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(D.email);e.target.textContent='Copied'}catch{e.target.textContent='Select the address above'}};
+ sphere(r.view);
+}
+
+/* Hero sphere: one displaced ball shown the way an engine viewport shows it */
+let stop=()=>{};
+const FS=`#version 300 es
+precision highp float;uniform vec2 R;uniform float T;uniform vec2 M;uniform int V;out vec4 O;
+float h(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float n(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+1.),f.x),f.y),f.z);}
+float b(vec3 p){p+=vec3(9.3,17.1,23.7);return n(p*2.2)*.6+n(p*4.7)*.28+n(p*10.)*.12;}
+vec3 rot(vec3 p){float a=T+M.x,c=cos(a),s=sin(a);p.xz=mat2(c,-s,s,c)*p.xz;return p;}
+float crust(vec3 q){return smoothstep(.45,.54,b(q));}
+float d(vec3 p){vec3 q=rot(p);return length(p)-.88-.085*crust(q)-.03*b(q*2.);}
+void main(){vec2 u=(gl_FragCoord.xy*2.-R)/R.y;vec3 o=vec3(0,0,3.6),r=normalize(vec3(u,-3.4));float t=2.4,e=1.;
+for(int i=0;i<80;i++){e=d(o+r*t);if(e<.001||t>4.8)break;t+=e*.6;}
+vec3 p=o+r*t,q=rot(normalize(p));vec3 a=abs(q);vec2 g=a.x>a.y&&a.x>a.z?q.yz/a.x:a.y>a.z?q.xz/a.y:q.xy/a.z;g=atan(g)*7.6394;
+vec2 w=max(fwidth(g),.0001);vec2 l=abs(fract(g-.5)-.5)/w;float wire=1.-smoothstep(.7,1.7,min(l.x,l.y));wire*=1.-smoothstep(.18,.4,max(w.x,w.y));
+if(e>.02){O=vec4(0);return;}
+vec2 k=vec2(.003,0);vec3 N=normalize(vec3(d(p+k.xyy)-d(p-k.xyy),d(p+k.yxy)-d(p-k.yxy),d(p+k.yyx)-d(p-k.yyx)));
+vec3 L=normalize(vec3(-.55,.75+M.y,.7));float m=crust(rot(p)),df=max(dot(N,L),0.),F=pow(1.-max(dot(N,-r),0.),4.),sp=pow(max(dot(N,normalize(L-r)),0.),mix(90.,18.,m));
+vec3 al=mix(vec3(.38,.8,.88),vec3(.15,.115,.12),m);
+vec3 mat=al*(df*1.25+.2+.16*max(-N.y,0.)*vec3(2.,.5,.3))+sp*mix(.9,.16,m)+F*vec3(1.,.55,.45)*.5;
+vec3 nor=N*.5+.5;vec3 wr=mix(vec3(.13,.1,.105)+.1*df,vec3(.96),wire);
+int v=V;if(V==0)v=u.x<-.33?2:u.x<.33?3:1;
+vec3 c=v==1?pow(mat,vec3(.85)):v==2?wr:nor;
+if(V==0){float s=min(abs(u.x+.33),abs(u.x-.33));c=mix(vec3(1),c,smoothstep(.004,.012,s));}
+O=vec4(c,1);}`;
+let mx=0,my=0;
+function sphere(view){
+ stop();const c=$('#gl'),k=$('#keys'),v={breakdown:0,material:1,wireframe:2,normals:3}[view]??0;
+ const names=v?[['','Finished material','Wireframe','Surface normals'][v]]:['Wireframe','Normals','Material'];
+ k.className='keys'+(v?' one':'');k.innerHTML=names.map(x=>`<span>${x}</span>`).join('');
+ const g=c.getContext('webgl2',{alpha:true,premultipliedAlpha:true});
+ const flat=()=>{c.style.cssText='border-radius:50%;background:radial-gradient(circle at 35% 28%,#d9f7fd,#61bccb 45%,#1c3d44)';k.textContent=''};
+ if(!g)return flat();
+ const p=g.createProgram();for(const [t,s] of [[g.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[g.FRAGMENT_SHADER,FS]]){const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);g.attachShader(p,x)}
+ g.bindAttribLocation(p,0,'a');g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))return flat();
+ g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);
+ const U=n=>g.getUniformLocation(p,n),uR=U('R'),uT=U('T'),uM=U('M'),uV=U('V'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let id=0,seen=true,last=-99,t=.6;
+ const draw=()=>{const s=Math.min(840,Math.round(c.clientWidth*1.6));if(!s)return;if(c.width!==s)c.width=c.height=s;g.viewport(0,0,s,s);g.uniform2f(uR,s,s);g.uniform1f(uT,t);g.uniform2f(uM,mx,my);g.uniform1i(uV,v);g.drawArrays(g.TRIANGLES,0,3)};
+ const loop=n=>{id=requestAnimationFrame(loop);if(!seen||n-last<32)return;t+=last<0?0:Math.min(n-last,60)*.00018;last=n;draw()};
+ const io=new IntersectionObserver(e=>seen=e.at(-1).isIntersecting);io.observe(c);
+ const ro=new ResizeObserver(draw);ro.observe(c);
+ let at=null;c.onpointerdown=e=>{at=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!at)return;mx+=(e.clientX-at[0])*.01;my=Math.max(-1.2,Math.min(.8,my-(e.clientY-at[1])*.008));at=[e.clientX,e.clientY];if(still)draw()};c.onpointerup=c.onpointercancel=()=>at=null;
+ draw();if(!still)id=requestAnimationFrame(loop);
+ stop=()=>{cancelAnimationFrame(id);io.disconnect();ro.disconnect();g.getExtension('WEBGL_lose_context')?.loseContext()};
+}
+
+/* Editor */
+const T='text',A='area',S='lines';
+const FORM=[
+['Name, bio and photo',[['name','Name',T],['photo','Photo','img'],['bio','Bio',A],['location','Location',T],['availability','Availability',T,'For example: open to relocation'],['education','Education',S,'One per line'],['languages','Languages you speak',T],['software','Software and programming languages',S,'One per line, such as Unreal Engine, Houdini, Python']]],
+['CV and links',[['cv','CV','file','Upload a PDF or paste a link'],['artstation','ArtStation link',T],['reel','Reel link',T],['linkedin','LinkedIn link',T],['github','GitHub link',T],['email','Email shown on the page',T]]],
+['Roles you apply for','roles',[['name','Button name',T],['job','Job title shown under your name',T],['pitch','Short pitch',A],['focus','What you do',S,'One per line'],['view','Sphere style','view'],['cv','CV for this role','file','Optional. Used in place of the main CV']],()=>({id:'r'+Date.now().toString(36),name:'New role',job:'',pitch:'',focus:[],view:'breakdown',cv:''})],
+['Game titles','titles',[['name','Game title',T],['credit','Your credit or job title',T],['studio','Studio',T],['platforms','Platforms',T],['year','Year or status',T],['text','What you did',A]],()=>({name:'',credit:'',studio:'',platforms:'',year:'',text:''})],
+['Work','projects',[['name','Project title',T],['image','Image','img'],['text','Description',A],['link','ArtStation or project link',T],['roles','Show for these roles','roles','Leave all unticked to show it for every role']],()=>({name:'',image:'',text:'',link:'',roles:[]})],
+['Experience','jobs',[['name','Job title',T],['studio','Studio',T],['dates','Dates',T],['text','What you did',A]],()=>({name:'',studio:'',dates:'',text:''})]];
+const KEY='mm-portfolio-draft',opened=new Set(['Name, bio and photo']);
+const at=p=>{const k=p.split('.');let o=draft;while(k.length>1)o=o[k.shift()];return[o,k[0]]};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(draft))}catch{}};
+const drop=()=>{try{localStorage.removeItem(KEY)}catch{}};
+const say=t=>{const m=$('#msg');if(m)m.textContent=t};
+function field(pre,[k,l,t,hint]){
+ const p=pre+k,[o,q]=at(p),v=o[q],id='f-'+p.replace(/\./g,'-');let c;
+ if(t===T)c=`<input id="${id}" data-p="${p}" value="${esc(v)}">`;
+ else if(t===A)c=`<textarea id="${id}" data-p="${p}">${esc(v)}</textarea>`;
+ else if(t===S)c=`<textarea id="${id}" data-p="${p}" data-lines>${esc(v.join('\n'))}</textarea>`;
+ else if(t==='view')c=`<select id="${id}" data-p="${p}">${['breakdown','material','wireframe','normals'].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`;
+ else if(t==='roles')return `<div class="f"><b>${l}</b>${draft.roles.map(r=>`<label class="chk"><input type="checkbox" data-r="${p}" value="${esc(r.id)}" ${v.includes(r.id)?'checked':''}>${esc(r.name)}</label>`).join('')}<small>${hint}</small></div>`;
+ else c=(t==='img'&&pic(v)?`<img src="${pic(v)}" alt="">`:'')+(t==='file'?`<input id="${id}-url" data-p="${p}" aria-label="${l} link" placeholder="https://" value="${esc(v)}" style="margin-bottom:8px">`:'')+`<input type="file" id="${id}" data-${t}="${p}" accept="${t==='img'?'image/*':'application/pdf'}">`+(v?`<button data-clear="${p}" style="margin-top:8px">Remove</button>`:'');
+ return `<div class="f"><label for="${id}">${l}</label>${c}${hint?`<small>${hint}</small>`:''}</div>`;
+}
+function form(){
+ const y=$('#ed').scrollTop,d=(k,h,b)=>`<details data-k="${esc(k)}" ${opened.has(k)?'open':''}><summary>${h}</summary>${b}</details>`;
+ $('#form').innerHTML=FORM.map(([h,x,fs])=>d(h,h,Array.isArray(x)?x.map(f=>field('',f)).join(''):draft[x].map((o,i)=>d(x+i,esc(o.name)||'Untitled',fs.map(f=>field(`${x}.${i}.`,f)).join('')+`<div class="row f">${i?`<button data-up="${x}.${i}">Move up</button>`:''}${x==='roles'&&draft.roles.length<2?'':`<button data-del="${x}.${i}">Remove</button>`}</div>`)).join('')+`<p class="f" style="margin-top:12px"><button data-add="${x}">Add ${{roles:'a role',titles:'a game title',projects:'a project',jobs:'a job'}[x]}</button></p>`)).join('');
+ for(const e of $('#form').querySelectorAll('details'))e.ontoggle=()=>opened[e.open?'add':'delete'](e.dataset.k);
+ $('#ed').scrollTop=y;
+}
+function openEd(d){
+ let note='';if(d)draft=d;else{draft=structuredClone(D);try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.roles)){draft={...draft,...s};note='Your unsaved changes from last time are back. Discard them if you want the published version.'}}catch{}}
+ $('#ed').innerHTML='<header><b>Edit page</b><button id="discard">Discard</button><button id="close">Close</button><button class="main" id="save">Save page</button></header><p id="msg" role="status"></p><div id="form"></div>';
+ form();say(note);if(!$('#ed').open)$('#ed').showModal();
+ $('#close').onclick=()=>$('#ed').close();
+ $('#discard').onclick=()=>{drop();draft=null;$('#ed').close()};
+ $('#save').onclick=save;
+}
+$('#ed').addEventListener('input',e=>{const x=e.target,p=x.dataset.p||x.dataset.r;if(!p)return;const[o,k]=at(p);
+ if(x.dataset.r)o[k]=x.checked?[...o[k],x.value]:o[k].filter(v=>v!==x.value);
+ else o[k]='lines'in x.dataset?x.value.split('\n').map(s=>s.trim()).filter(Boolean):x.value;
+ keep()});
+$('#ed').addEventListener('change',async e=>{const x=e.target,f=x.files?.[0];if(!f)return;const p=x.dataset.img||x.dataset.file,[o,k]=at(p);
+ try{say('Adding '+f.name+'…');
+  if(x.dataset.img){const b=await createImageBitmap(f),s=Math.min(1,1100/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);o[k]=c.toDataURL('image/jpeg',.84)}
+  else o[k]='/_blob/'+(await assets.upload(f)).id;
+  keep();form();say('Added. Save the page to publish it.')
+ }catch(err){say(x.dataset.img?'That image could not be read. Try a JPG or PNG.':'The CV did not upload: '+(err?.message||'unknown error')+'. You can paste a link to it instead.')}});
+$('#ed').addEventListener('click',e=>{const b=e.target.closest('button')?.dataset;if(!b)return;
+ if(b.add){const f=FORM.find(x=>x[1]===b.add);draft[b.add].push(f[3]());opened.add(b.add+(draft[b.add].length-1))}
+ else if(b.clear){const[o,k]=at(b.clear);o[k]=''}
+ else if(b.del||b.up){const[l,i]=(b.del||b.up).split('.');if(b.del){draft[l].splice(i,1);if(l==='roles')for(const p of draft.projects)p.roles=p.roles.filter(r=>draft.roles.some(q=>q.id===r))}else draft[l].splice(i-1,0,draft[l].splice(i,1)[0]);for(const k of [...opened])if(k.startsWith(l)&&/\d$/.test(k))opened.delete(k)}
+ else return;
+ keep();form()});
+function build(d){
+ const s='script',json=JSON.stringify(d).replace(/</g,'\\u003c');
+ const meta=`Portfolio page of ${d.name}, technical artist for games. Visitors pick a role to see matching skills, work and CV, plus bio, game titles and ArtStation. The owner edits everything in the page. Coral-red poster look with a live 3D shaded sphere. Also a resume site or personal website.`;
+ return `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(d.name)}</title>\n<meta name="claude:search" content="${esc(meta)}">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">\n<style id="css">${$('#css').textContent}</style></head><body>\n<div id="page"></div>\n<dialog id="ed" aria-label="Edit page"></dialog>\n<${s} id="data" type="application/json">${json}</${s}>\n<${s} id="app">${$('#app').textContent}</${s}>\n</body></html>`;
+}
+async function save(){
+ const b=$('#save');b.disabled=true;say('Saving…');
+ try{const sent=JSON.stringify(draft);await art.publish(build(draft));let now='';try{now=localStorage.getItem(KEY)}catch{}if(!now||now===sent)drop();Object.assign(D,JSON.parse(sent));cur=Math.min(cur,D.roles.length-1);$('#ed').close();render()}
+ catch(e){b.disabled=false;say(e?.code==='conflict'?'The page changed somewhere else. Reload, open Edit and save again. Your changes are kept.':'Not saved: '+(e?.message||e?.code||'unknown error')+'. Your changes are still here.')}
+}
+fromHash();render();
+addEventListener('hashchange',()=>{if(fromHash())render()});
+const hot=window.claude?.hot;let back=null;
+hot?.snapshot?.(()=>$('#ed').open?{draft}:{});
+hot?.ready?.(d=>{if(d?.draft){back=d.draft;if(editing())openEd(back)}});
+if(window.claude?.use)Promise.all([claude.use('artifact'),claude.use('assets')]).then(([a,s])=>{art=a;assets=s;if(editing()){render();if(back)openEd(back)}}).catch(()=>{});
+}</script>
+</body></html>
