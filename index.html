@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Maziar Mazaheri</title>
-<meta name="claude:search" content="Portfolio page of Maziar Mazaheri, technical artist for games. Visitors pick a role, then use tabs for work, shop, experience, skills and bio, and open pieces in an image and video preview. The owner edits everything in the page. Coral sunset look with a live 3D sphere over low-poly hills. Also a resume site or personal website.">
+<meta name="claude:search" content="Portfolio page of Maziar Mazaheri, technical artist for games. Visitors pick a role, then use tabs for work, shop, experience, skills and bio, and play each piece in a framed video showcase. The owner edits everything in the page. Coral sunset look with a live 3D sphere over low-poly hills. Also a resume site or personal website.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
 <style id="css">
@@ -39,7 +39,7 @@ button,.btn{font:600 16px/1.2 Archivo,Arial,sans-serif;min-height:44px;padding:1
 #gl{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab}
 #land{position:absolute;z-index:1;left:0;bottom:0;width:100%;height:300px;pointer-events:none}
 .jump button,.chips button{min-height:44px;padding:8px 14px;font-size:15px}
-.chips{margin-bottom:24px}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips{margin:24px 0}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tabs{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;display:flex;padding-inline:max(5vw,16px,calc(50vw - 620px));gap:12px;align-items:stretch}
 .tabs [role=tablist]{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}
 .tabs button{flex:none;border:0;border-radius:0;min-height:56px;padding:0 18px;font-size:17px;box-shadow:inset 0 0 0 transparent}
@@ -55,7 +55,19 @@ button,.btn{font:600 16px/1.2 Archivo,Arial,sans-serif;min-height:44px;padding:1
 span.pic{display:block;position:relative;overflow:hidden;border-radius:4px;background:var(--dark);aspect-ratio:4/3}
 span.pic img,span.pic video{width:100%;height:100%;object-fit:cover;margin:0;max-height:none;border-radius:0}
 span.pic i{position:absolute;left:8px;bottom:8px;background:var(--dark);color:#fff;font:600 13px/1 Archivo,Arial,sans-serif;padding:6px 8px;border-radius:3px}
-.bare{border-top:1px solid var(--line);padding-top:4px}.bare .pre{margin-top:8px}
+.bd{position:absolute;inset:0;width:100%;height:100%;display:block}
+#show{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);border-radius:8px;overflow:hidden;background:var(--dark);color:#f7efed;--dim:#c0b2b0}
+.set{position:relative;aspect-ratio:16/10;display:grid;place-items:center;padding:7%}
+.frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;box-shadow:0 0 0 6px var(--dark),0 22px 44px #0008}
+.frame img,.frame video,.frame iframe{display:block;width:100%;height:100%;object-fit:contain;border:0;margin:0;max-height:none;border-radius:0}
+.fill{display:block;position:absolute;inset:0;padding:0;border:0;border-radius:0;color:var(--dark)}
+.go{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center}.fill:hover .go{background:#fff}
+.fill:focus-visible{outline-offset:-5px}
+.card-title{position:relative;justify-self:start;align-self:start;font-size:clamp(26px,4vw,48px);font-weight:800;font-stretch:120%;line-height:1.05;color:#fff;background:var(--dark);padding:12px 18px;border-radius:4px}
+.about{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}.about h3{font-size:clamp(22px,2.4vw,30px);font-weight:800;line-height:1.1}.about .row{margin-top:8px}.about .main{background:var(--red);border-color:var(--red);color:var(--dark)}
+.picks{grid-template-columns:repeat(auto-fill,minmax(min(46%,210px),1fr));gap:20px 14px}.picks .open{font-size:16px}.picks small{font-size:14px;color:var(--dim);font-weight:500}.picks span.pic{aspect-ratio:16/9}
+.picks [aria-pressed=true] span.pic{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--red)}
+.card>.pre{margin-top:8px}
 .blank{display:block;height:100%;background:var(--red)}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}.notes article{border-top:1px solid var(--line);padding-top:16px}.notes h3{margin-bottom:6px}
 .soft-list{gap:8px}.soft-list li{border:1px solid var(--line);border-radius:4px;padding:8px 14px;font-weight:600}
@@ -101,7 +113,7 @@ input:not([type=checkbox]),textarea,select{width:100%;font:16px/1.45 Archivo,Ari
 textarea{min-height:110px;resize:vertical}
 .chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-right:18px}.chk input{width:20px;height:20px}
 .f img{width:140px;margin-bottom:8px;border-radius:4px}
-@media(max-width:640px){.hero,.two,.rec,#experience .rec,#bio.pic{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;gap:0}.say{padding:64px 0 8px}.stage{width:min(88%,330px);margin:0 auto 70px}#land{height:190px}.tabs{padding-inline:0;gap:0}.tabs button{flex:1 0 auto;padding:0 10px;font-size:16px;min-height:52px}.tabs>button{display:none}}
+@media(max-width:640px){.hero,.two,.rec,#experience .rec,#bio.pic{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;gap:0}.say{padding:64px 0 8px}.stage{width:min(88%,330px);margin:0 auto 70px}#land{height:190px}#show{grid-template-columns:minmax(0,1fr)}.set{padding:18px;aspect-ratio:16/11}.go{width:64px;height:64px}.tabs{padding-inline:0;gap:0}.tabs button{flex:1 0 auto;padding:0 10px;font-size:16px;min-height:52px}.tabs>button{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div id="page"></div>
@@ -123,13 +135,33 @@ const sec=(id,h,body,c='')=>body?`<section class="band ${c}" id="${id}"><h2>${h}
 /* Media: one entry per line, "address" or "address | cover image" */
 const here=/\.github\.io$/.test(location.hostname);
 const kind=l=>{const [a,b]=String(l||'').split('|').map(x=>x.trim());const src=pic(a)||url(a),cover=pic(b)||url(b);if(!src)return null;
- const y=src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/),v=src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
- if(y||v)return{t:'embed',src,cover,frame:y?`https://www.youtube-nocookie.com/embed/${y[1]}`:`https://player.vimeo.com/video/${v[1]}`};
+ const y=src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/),v=src.match(/vimeo\.com\/(?:(?:video|manage\/videos|channels\/[\w-]+)\/)?(\d+)(?:\/(\w+)|\?(?:.*&)?h=(\w+))?/);
+ if(y||v)return{t:'embed',src,cover,frame:y?`https://www.youtube-nocookie.com/embed/${y[1]}`:`https://player.vimeo.com/video/${v[1]}?dnt=1${v[2]||v[3]?'&h='+(v[2]||v[3]):''}`};
  return{t:/\.(mp4|webm)$/i.test(src)||/^\/_blob\/.+#video$/.test(src)?'video':'image',src:src.replace(/#video$/,''),cover}};
 const mediaOf=x=>[x.image,...(x.media||[])].map(kind).filter(Boolean);
 const coverOf=m=>{const a=m[0],still=a.cover||(a.t==='image'?a.src:'')||m.find(x=>x.t==='image')?.src||'';
  return a.t==='video'?`<video muted loop playsinline preload="metadata" src="${esc(a.src)}" ${still?`poster="${esc(still)}"`:''}></video>`:still?`<img loading="lazy" src="${esc(still)}" alt="">`:'<span class="blank"></span>'};
-const card=(x,list,i,extra='')=>{const m=mediaOf(x);return `<article class="card ${m.length?'':'bare'}" data-tag="${esc(x.tag)}"><button class="open" data-open="${list}.${i}">${m.length?`<span class="pic">${coverOf(m)}${m.some(y=>y.t!=='image')?'<i>Video</i>':m.length>1?`<i>${m.length} images</i>`:''}</span>`:''}<b>${esc(x.name)}</b></button><p class="dim">${esc([x.tag,extra].filter(Boolean).join(' · '))}</p>${m.length?'':`<p class="pre">${esc(x.text)}</p>`}</article>`};
+const scene=x=>`<canvas class="bd" aria-hidden="true" data-seed="${esc(x.name)}" data-tone="${esc(x.tag)}"></canvas>`;
+const badge=m=>m.some(y=>y.t!=='image')?'<i>Video</i>':m.length>1?`<i>${m.length} images</i>`:'';
+const thumb=(x,m)=>`<span class="pic">${m.length&&(m[0].t!=='embed'||m[0].cover||m.some(y=>y.t==='image'))?coverOf(m):scene(x)}${badge(m)}</span>`;
+const card=(x,i)=>`<article class="card"><button class="open" data-open="shop.${i}">${thumb(x,mediaOf(x))}<b>${esc(x.name)}</b></button><p class="dim">${esc([x.tag,x.price].filter(Boolean).join(' · '))}</p><p class="pre">${esc(x.text)}</p></article>`;
+const pickCard=(x,i)=>`<article class="card" data-tag="${esc(x.tag)}"><button class="open" data-pick="projects.${i}" aria-pressed="false">${thumb(x,mediaOf(x))}<b>${esc(x.name)}</b><small>${esc(x.tag)}</small></button></article>`;
+const site=u=>/artstation\.com/i.test(u)?'View on ArtStation':/vimeo\.com/i.test(u)?'View on Vimeo':/youtu/i.test(u)?'View on YouTube':'View project';
+/* Showcase: the chosen piece plays in a frame set in its own scene */
+let sel=-1;
+function stage(i,play){
+ const x=D.projects[i],m=mediaOf(x),a=m[0],still=a&&(a.cover||m.find(y=>y.t==='image')?.src);sel=i;
+ for(const b of document.querySelectorAll('[data-pick]'))b.setAttribute('aria-pressed',b.dataset.pick==='projects.'+i);
+ const go='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="currentColor"/></svg>',face=still?`<img src="${esc(still)}" alt="">`:scene(x);
+ const frame=!a?'':a.t==='image'?`<button class="fill" data-open="projects.${i}" aria-label="Open ${esc(x.name)} full size"><img src="${esc(a.src)}" alt="${esc(x.name)}"></button>`
+  :a.t==='video'?`<video controls playsinline ${play?'autoplay':''} preload="metadata" src="${esc(a.src)}" ${still?`poster="${esc(still)}"`:''}></video>`
+  :!here?`<a class="fill" href="${esc(a.src)}" target="_blank" rel="noopener" aria-label="Watch ${esc(x.name)}">${face}<span class="go">${go}</span></a>`
+  :play||!still?`<iframe src="${esc(a.frame+(play?(a.frame.includes('?')?'&':'?')+'autoplay=1':''))}" title="${esc(x.name)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+  :`<button class="fill" data-play="${i}" aria-label="Play ${esc(x.name)}">${face}<span class="go">${go}</span></button>`;
+ $('#show').innerHTML=`<div class="set">${scene(x)}${a?`<div class="frame">${frame}</div>`:`<p class="card-title">${esc(x.name)}</p>`}</div>
+<div class="about">${a?`<h3>${esc(x.name)}</h3>`:''}${x.tag?`<p class="dim">${esc(x.tag)}</p>`:''}<p class="pre">${esc(x.text)}</p><div class="row">${m.length>1?`<button class="main" data-open="projects.${i}">See all ${m.length}</button>`:''}${link(x.link,site(x.link))}</div></div>`;
+ paint($('#show'));
+}
 let tab='work',tag='';
 const TABS=['work','shop','experience','skills','about'];
 const setHash=()=>{const h=[cur?slug(D.roles[cur]):'',tab==='work'&&!cur?'':tab].filter(Boolean).join('--');history.replaceState(null,'','#'+(h||'work'))};
@@ -139,7 +171,7 @@ function show(t,move){
  for(const p of document.querySelectorAll('[role=tabpanel]'))p.hidden=p.id!=='p-'+t;
  if(move&&$('.tabs').getBoundingClientRect().top<=1)scrollTo({top:$('#panels').getBoundingClientRect().top+scrollY-$('.tabs').offsetHeight,behavior:'instant'});
 }
-const filter=()=>{for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',b.dataset.filter===tag);for(const c of document.querySelectorAll('#gallery .card'))c.hidden=!!tag&&c.dataset.tag!==tag};
+const filter=()=>{for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',b.dataset.filter===tag);for(const c of document.querySelectorAll('#gallery .card'))c.hidden=!!tag&&c.dataset.tag!==tag;const v=[...document.querySelectorAll('#gallery .card:not([hidden]) [data-pick]')].map(b=>+b.dataset.pick.split('.')[1]);if(v.length&&!v.includes(sel)||v.length&&!$('#show').innerHTML)stage(v.includes(sel)?sel:v[0])};
 const smooth=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 
 function render(){
@@ -155,9 +187,9 @@ function render(){
  const block=(id,h,body)=>body?`<section class="block" id="${id}"><h2>${h}</h2>${body}</section>`:'';
  const P={
  work:['Work',(G.length||W.length)&&jump([G.length&&['gallery','Portfolio pieces'],W.length&&['studio','Studio work']])
-  +block('gallery','Portfolio pieces',G.length?(tags.length>1?`<div class="row chips" role="group" aria-label="Filter pieces">${['',...tags].map(t=>`<button data-filter="${esc(t)}">${esc(t||'All')}</button>`).join('')}</div>`:'')+`<div class="grid">${G.map(([x,i])=>card(x,'projects',i)).join('')}</div>`:'')
+  +block('gallery','Portfolio pieces',G.length?`<div id="show" role="region" aria-label="Selected piece" aria-live="polite"></div>`+(tags.length>1?`<div class="row chips" role="group" aria-label="Filter pieces">${['',...tags].map(t=>`<button data-filter="${esc(t)}">${esc(t||'All')}</button>`).join('')}</div>`:'')+`<div class="grid picks">${G.map(([x,i])=>pickCard(x,i)).join('')}</div>`:'')
   +block('studio','Studio work',W.length?`<div class="notes">${W.map(([p])=>`<article><h3>${esc(p.name)}</h3><p class="pre dim">${esc(p.text)}</p>${link(p.link,'View project','')}</article>`).join('')}</div>`:'')],
- shop:['Shop',shop.length&&block('store','Shop',`<div class="grid">${shop.map((x,i)=>card(x,'shop',i,x.price)).join('')}</div>${url(D.store)?`<p class="soft">${link(D.store,'Visit the full store')}</p>`:''}`)],
+ shop:['Shop',shop.length&&block('store','Shop',`<div class="grid">${shop.map(card).join('')}</div>${url(D.store)?`<p class="soft">${link(D.store,'Visit the full store')}</p>`:''}`)],
  experience:['Experience',(D.titles.length||D.jobs.length)&&jump([D.titles.length&&['titles','Game titles'],...D.jobs.map((x,i)=>['job-'+i,x.studio.split(',')[0]||x.name])])
   +block('titles','Game titles',D.titles.length?`<ul>${D.titles.map((t,i)=>rec(t.name,t.credit,[t.studio,t.platforms,t.year].filter(Boolean).join(', '),t.text,'title-'+i)).join('')}</ul>`:'')
   +block('jobs','Experience',D.jobs.length?`<ul>${D.jobs.map((t,i)=>rec(t.name,t.studio,t.dates,t.text,'job-'+i)).join('')}</ul>`:'')],
@@ -174,9 +206,9 @@ function render(){
 <nav class="tabs" aria-label="Sections"><div role="tablist">${live.map(t=>`<button role="tab" id="t-${t}" data-tab="${t}" aria-controls="p-${t}">${P[t][0]}</button>`).join('')}</div><button data-jump="contact">Contact</button></nav>
 ${editing()&&miss.length?`<div class="band todo"><p><b>Still to add:</b> ${miss.join(', ')}. Empty sections stay hidden, and only people who can edit see this note.</p><button id="edit2">Add details</button></div>`:''}
 <main id="panels">${live.map(t=>`<div class="band" role="tabpanel" id="p-${t}" aria-labelledby="t-${t}" hidden>${P[t][1]}</div>`).join('')}</main>
-${sec('contact','Get in touch',(D.email?`<p class="mail"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p>`:'')+(D.email||D.artstation||D.linkedin||D.github||cv?`<div class="row">${D.email?'<button id="copy">Copy email</button>':''}${link(cv,'Open CV','btn main')}${link(D.artstation,'ArtStation')}${link(D.linkedin,'LinkedIn')}${link(D.github,'GitHub')}</div>`:''))}
+${sec('contact','Get in touch',(D.email?`<p class="mail"><a href="mailto:${esc(D.email)}">${esc(D.email)}</a></p>`:'')+(D.email||D.artstation||D.linkedin||D.github||cv?`<div class="row">${D.email?'<button id="copy">Copy email</button>':''}${link(cv,'Open CV','btn main')}${link(D.artstation,'ArtStation')}${link(D.vimeo,'Vimeo')}${link(D.linkedin,'LinkedIn')}${link(D.github,'GitHub')}</div>`:''))}
 <footer class="band">${esc(D.name)}, ${esc(r.job)}</footer>`;
- show(tab);filter();
+ bds.disconnect();show(tab);filter();paint($('#page'));
  for(const i of ['#edit','#edit2'])if($(i))$(i).onclick=()=>openEd();
  if($('#copy'))$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(D.email);e.target.textContent='Copied'}catch{e.target.textContent='Select the address above'}};
  for(const v of document.querySelectorAll('#bio video'))v.onerror=()=>{v.outerHTML=`<p class="soft">${link(D.video,'Watch video')}</p>`};
@@ -187,6 +219,8 @@ $('#page').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
  if(d.tab){show(d.tab,1);setHash()}
  else if('filter'in d){tag=d.filter;filter()}
  else if(d.jump)$('#'+d.jump).scrollIntoView({behavior:smooth(),block:'start'});
+ else if(d.pick){stage(+d.pick.split('.')[1],1);const t=$('#show').getBoundingClientRect();if(t.top<56||t.bottom>innerHeight)$('#gallery').scrollIntoView({behavior:smooth(),block:'start'})}
+ else if(d.play)stage(+d.play,1);
  else if(d.open){const[l,i]=d.open.split('.');preview(D[l],+i,l,b)}});
 $('#page').addEventListener('change',e=>{if(e.target.id!=='role')return;cur=+e.target.value;render();setHash();$('#role').focus({preventScroll:true})});
 $('#page').addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='tab')return;const a=[...document.querySelectorAll('[role=tab]')],i=a.indexOf(e.target),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:a.length-1}[e.key];if(n===undefined)return;e.preventDefault();const b=a[(n+a.length)%a.length];show(b.dataset.tab,1);setHash();b.focus()});
@@ -195,12 +229,12 @@ $('#page').addEventListener('keydown',e=>{if(e.target.getAttribute('role')!=='ta
 const lb=document.body.appendChild(document.createElement('dialog'));lb.id='lb';lb.setAttribute('aria-label','Preview');
 let from=null;
 function preview(list,i,l,b){
- from=b||from;const x=list[i],m=mediaOf(x),order=[...document.querySelectorAll(`[data-open^="${l}."]`)].filter(c=>c.offsetParent).map(c=>+c.dataset.open.split('.')[1]),at=order.indexOf(i),next=order[(at+1)%order.length];
+ from=b||from;const x=list[i],m=mediaOf(x),order=[...document.querySelectorAll(l==='projects'?'[data-pick]':'.card [data-open]')].filter(c=>c.offsetParent).map(c=>+(c.dataset.pick||c.dataset.open).split('.')[1]),at=order.indexOf(i),next=order[(at+1)%order.length];
  const slide=y=>y.t==='image'?`<img src="${esc(y.src)}" alt="${esc(x.name)}">`:y.t==='video'?`<video controls playsinline preload="metadata" src="${esc(y.src)}" ${y.cover?`poster="${esc(y.cover)}"`:''}></video>`:here?`<iframe src="${esc(y.frame)}" title="${esc(x.name)}" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>`:`<div class="out">${y.cover?`<img src="${esc(y.cover)}" alt="">`:''}${link(y.src,'Watch video','btn')}</div>`;
  lb.innerHTML=`<header><b>${esc(x.name)}</b>${order.length>1?'<button id="lb-next">Next piece</button>':''}<button id="lb-x">Close</button></header>
 ${m.length?`<div class="reel" id="reel" tabindex="0" aria-label="Images and videos">${m.map(y=>`<figure>${slide(y)}</figure>`).join('')}</div>`:''}
 ${m.length>1?`<div class="steps row"><button id="lb-l">Previous</button><span id="lb-n" role="status"></span><button id="lb-r">Next</button></div>`:''}
-<div class="info">${[x.tag,x.price].filter(Boolean).length?`<p class="dim">${esc([x.tag,x.price].filter(Boolean).join(' · '))}</p>`:''}<p class="pre">${esc(x.text)}</p>${link(x.link,l==='shop'?'Buy on ArtStation':'View on ArtStation','btn main')}</div>`;
+<div class="info">${[x.tag,x.price].filter(Boolean).length?`<p class="dim">${esc([x.tag,x.price].filter(Boolean).join(' · '))}</p>`:''}<p class="pre">${esc(x.text)}</p>${link(x.link,l==='shop'?'Buy on ArtStation':site(x.link),'btn main')}</div>`;
  if(!lb.open)lb.showModal();lb.scrollTop=0;
  $('#lb-x').onclick=()=>lb.close();if($('#lb-next'))$('#lb-next').onclick=()=>preview(list,next,l);
  const reel=$('#reel');if(!reel)return;const pos=()=>Math.round(reel.scrollLeft/reel.clientWidth),go=n=>reel.scrollTo({left:Math.max(0,Math.min(m.length-1,n))*reel.clientWidth,behavior:smooth()});
@@ -237,13 +271,20 @@ if(V==0){float s=min(abs(u.x+.33),abs(u.x-.33));c=mix(vec3(1),c,smoothstep(.004,
 O=vec4(c,1);}`;
 let mx=0,my=0;
 /* Low-poly hills, drawn once per size, far rows first */
-function land(){
- const c=$('#land'),W=c.clientWidth,H=c.clientHeight;if(!W)return;const q=Math.min(2,devicePixelRatio||1);c.width=W*q;c.height=H*q;const g=c.getContext('2d');g.scale(q,q);
- const N=Math.max(18,Math.min(46,Math.round(W/30))),M=15,rnd=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
+const TONES=[['#ff6a4a','#ffc79a','#ffe3bd',[[255,142,98],[226,74,52],[132,38,40],[52,24,28],[25,19,20]]],['#123a5c','#7fc4d8','#e3fbff',[[92,158,184],[40,104,142],[24,62,94],[18,32,48],[16,20,26]]],['#0f5a58','#9bdcc8','#f0fff2',[[108,186,166],[38,128,118],[20,78,76],[16,40,42],[18,22,24]]],['#c9621a','#ffd98a','#fff4cf',[[248,180,92],[212,118,40],[130,66,28],[56,32,22],[26,20,18]]]];
+const sum=t=>[...String(t)].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7);
+const bds=new ResizeObserver(e=>e.forEach(x=>backdrop(x.target)));
+const paint=r=>{for(const c of r.querySelectorAll('.bd'))bds.observe(c)};
+function backdrop(c){const tags=[...new Set(D.projects.map(p=>p.tag).filter(Boolean))],k=tags.indexOf(c.dataset.tone);hills(c,TONES[(k+1)%TONES.length],sum(c.dataset.seed))}
+const land=()=>$('#land')&&hills($('#land'),TONES[0],0);
+function hills(c,[top,low,sun,stops],seed){
+ const W=c.clientWidth,A=c.clientHeight,bd=c.className==='bd',H=bd?A*.62:A;if(!W)return;const q=Math.min(2,devicePixelRatio||1);c.width=W*q;c.height=A*q;const g=c.getContext('2d');g.scale(q,q);
+ if(bd){const y=g.createLinearGradient(0,0,0,A*.75);y.addColorStop(0,top);y.addColorStop(1,low);g.fillStyle=y;g.fillRect(0,0,W,A);g.fillStyle=sun;g.beginPath();g.arc(W*(.3+(seed%47)/100),A*(.36+(seed%13)/100),A*.17,0,7);g.fill();g.translate(0,A-H)}
+ const N=Math.max(18,Math.min(46,Math.round(W/30))),z=seed*.37,M=15,rnd=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
  const noise=(x,y)=>{const a=Math.floor(x),b=Math.floor(y),f=x-a,k=y-b,u=f*f*(3-2*f),v=k*k*(3-2*k);return(rnd(a,b)*(1-u)+rnd(a+1,b)*u)*(1-v)+(rnd(a,b+1)*(1-u)+rnd(a+1,b+1)*u)*v};
- const P=[];for(let j=0;j<=M;j++){const t=j/M;P.push([]);for(let i=0;i<=N;i++){const u=i/N,jx=(rnd(i,j+50)-.5)*.7,w=1.12+t*.9,X=(u-.5+jx/N)*w,h=1-Math.abs(noise(X*5+3,j*.34+7)*2-1),d=noise(X*14+9,j*.8)*.35;
-  P[j].push([W/2+X*W,H*(.52+.56*t**1.45)-(h*h+d)*H*(.36*(1-t*.75))*(W>640?.45+.75*Math.max(0,Math.min(1,X+.5)):.8),t])}}
- const stops=[[255,142,98],[226,74,52],[132,38,40],[52,24,28],[25,19,20]],mix=(t,l)=>{const k=Math.min(3.999,t*4),i=Math.floor(k),f=k-i;return`rgb(${stops[i].map((a,n)=>Math.max(0,Math.min(255,(a+(stops[i+1][n]-a)*f)*l))|0)})`};
+ const P=[];for(let j=0;j<=M;j++){const t=j/M;P.push([]);for(let i=0;i<=N;i++){const u=i/N,jx=(rnd(i,j+50)-.5)*.7,w=1.12+t*.9,X=(u-.5+jx/N)*w,h=1-Math.abs(noise(X*5+3+z,j*.34+7)*2-1),d=noise(X*14+9+z,j*.8)*.35;
+  P[j].push([W/2+X*W,H*(.52+.56*t**1.45)-(h*h+d)*H*(.36*(1-t*.75))*(!bd&&W>640?.45+.75*Math.max(0,Math.min(1,X+.5)):.8),t])}}
+ const mix=(t,l)=>{const k=Math.min(3.999,t*4),i=Math.floor(k),f=k-i;return`rgb(${stops[i].map((a,n)=>Math.max(0,Math.min(255,(a+(stops[i+1][n]-a)*f)*l))|0)})`};
  const tri=(a,b,d,l)=>{g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(d[0],d[1]);g.closePath();const t=(a[2]+b[2]+d[2])/3;g.fillStyle=g.strokeStyle=mix(t,1+(l-0)*(1-t*.5));g.lineWidth=.8;g.fill();g.stroke()};
  const lit=(a,b)=>Math.max(-.32,Math.min(.3,(a[1]-b[1])/(Math.abs(b[0]-a[0])+1)*.42));
  for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=P[j][i],b=P[j][i+1],d=P[j+1][i],e=P[j+1][i+1];tri(a,b,d,lit(a,b)+.05);tri(b,e,d,lit(d,e)-.05)}
@@ -269,10 +310,10 @@ function sphere(view){
 }
 
 /* Editor */
-const T='text',A='area',S='lines',MH='Choose several files at once (images, MP4 or WebM), or paste one address per line. Add " | cover image address" after a video to give it a cover';
+const T='text',A='area',S='lines',MH='Choose several files at once (images, MP4 or WebM), or paste Vimeo or YouTube links, one per line. The first one plays in the showcase. Add " | cover image address" after a video to give it a cover';
 const FORM=[
 ['Name, bio and photo',[['name','Name',T],['photo','Photo','img'],['bio','Bio',A],['video','Bio video','video','Upload an MP4 or WebM up to 32 MB, or paste a YouTube or Vimeo link'],['location','Location',T],['availability','Availability',T,'For example: open to relocation'],['education','Education',S,'One per line'],['awards','Awards and recognition',S,'One per line'],['certs','Certifications',S,'One per line, such as name, issuer and year'],['languages','Languages you speak',T],['software','Software and programming languages',S,'One per line, such as Unreal Engine, Houdini, Python']]],
-['CV and links',[['cv','CV','file','Upload a PDF or paste a link'],['artstation','ArtStation link',T],['store','ArtStation store link',T],['reel','Reel link',T],['linkedin','LinkedIn link',T],['github','GitHub link',T],['email','Email shown on the page',T]]],
+['CV and links',[['cv','CV','file','Upload a PDF or paste a link'],['artstation','ArtStation link',T],['store','ArtStation store link',T],['reel','Reel link',T],['vimeo','Vimeo profile link',T],['linkedin','LinkedIn link',T],['github','GitHub link',T],['email','Email shown on the page',T]]],
 ['Roles you apply for','roles',[['name','Button name',T],['job','Job title shown under your name',T],['pitch','Short pitch',A],['focus','What you do',S,'One per line'],['view','Sphere style','view'],['cv','CV for this role','file','Optional. Used in place of the main CV']],()=>({id:'r'+Date.now().toString(36),name:'New role',job:'',pitch:'',focus:[],view:'breakdown',cv:''})],
 ['Game titles','titles',[['name','Game title',T],['credit','Your credit or job title',T],['studio','Studio',T],['platforms','Platforms',T],['year','Year or status',T],['text','What you did',A]],()=>({name:'',credit:'',studio:'',platforms:'',year:'',text:''})],
 ['Work','projects',[['name','Project title',T],['tag','Category',T,'For example: Real-time VFX. Used for the filter buttons'],['media','Images and videos','media',MH],['text','Description',A],['link','ArtStation or project link',T],['roles','Show for these roles','roles','Leave all unticked to show it for every role']],()=>({name:'',tag:'',media:[],text:'',link:'',roles:[]})],
@@ -331,7 +372,7 @@ $('#ed').addEventListener('click',e=>{const b=e.target.closest('button')?.datase
  keep();form()});
 function build(d){
  const s='script',json=JSON.stringify(d).replace(/</g,'\\u003c');
- const meta=`Portfolio page of ${d.name}, technical artist for games. Visitors pick a role, then use tabs for work, shop, experience, skills and bio, and open pieces in an image and video preview. The owner edits everything in the page. Coral sunset look with a live 3D sphere over low-poly hills. Also a resume site or personal website.`;
+ const meta=`Portfolio page of ${d.name}, technical artist for games. Visitors pick a role, then use tabs for work, shop, experience, skills and bio, and play each piece in a framed video showcase. The owner edits everything in the page. Coral sunset look with a live 3D sphere over low-poly hills. Also a resume site or personal website.`;
  return `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(d.name)}</title>\n<meta name="claude:search" content="${esc(meta)}">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">\n<style id="css">${$('#css').textContent}</style></head><body>\n<div id="page"></div>\n<dialog id="ed" aria-label="Edit page"></dialog>\n<${s} id="data" type="application/json">${json}</${s}>\n<${s} id="app">${$('#app').textContent}</${s}>\n</body></html>`;
 }
 async function save(){
